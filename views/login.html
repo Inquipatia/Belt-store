@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Iniciar sesión | Baristas</title>
+
+		<link rel="stylesheet" href="../css/styles.css" />
+
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+			integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+	</head>
+
+	<body>
+		<main class="login-page">
+			<section class="login-card">
+				<div class="login-brand">
+					<i class="fa-solid fa-mug-hot"></i>
+					<h1>Baristas</h1>
+					<p>Ingresa para continuar con tu cuenta.</p>
+				</div>
+
+				<form id="loginForm" class="login-form">
+					<label>
+						Correo
+						<input id="loginEmail" type="email" placeholder="cliente@baristas.cl" required />
+					</label>
+
+					<label>
+						Contraseña
+						<input id="loginPassword" type="password" placeholder="1234" required />
+					</label>
+
+					<button type="submit">Iniciar sesión</button>
+
+					<p id="loginError" class="login-error"></p>
+				</form>
+
+				<div class="login-demo-users">
+					<p><strong>Cliente:</strong> cliente@baristas.cl / 1234</p>
+					<p><strong>Vendedor:</strong> vendedor@baristas.cl / 1234</p>
+				</div>
+
+				<a href="index.html" class="login-back">Volver al inicio</a>
+			</section>
+		</main>
+
+		<script src="../logic/script.js"></script>
+	</body>
+</html>

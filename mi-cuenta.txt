@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi cuenta | Baristas</title>
+
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <div class="container-hero">
+            <div class="container hero">
+                <div class="customer-support">
+                    <i class="fa-solid fa-headset"></i>
+
+                    <div class="content-customer-support">
+                        <span class="text">Soporte al cliente</span>
+                        <span class="number">123-456-7890</span>
+                    </div>
+                </div>
+
+                <div class="container-logo">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <h1 class="logo">
+                        <a href="index.html">Baristas</a>
+                    </h1>
+                </div>
+
+                <div class="container-user">
+                    <a href="mi-cuenta.html" class="user-link" title="Mi cuenta">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+
+                    <i class="fa-solid fa-basket-shopping" title="Carrito"></i>
+
+                    <div class="content-shopping-cart">
+                        <span class="text">Carrito</span>
+                        <span class="number">(0)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-navbar">
+            <nav class="navbar container">
+                <i class="fa-solid fa-bars"></i>
+
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="moca.html">Moca Helado</a></li>
+                    <li><a href="expreso.html">Expreso</a></li>
+                    <li><a href="capuchino.html">Capuchino</a></li>
+                    <li><a href="nosotros.html">Más</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+
+                <form class="search-form">
+                    <input type="search" placeholder="Buscar..." />
+                    <button class="btn-search" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="account-page">
+            <div class="container account-header">
+                <span class="account-label">Panel de pedidos</span>
+                <h1>Mi cuenta</h1>
+                <p>
+                    Revisa tus pedidos pendientes, confirma cuáles están listos o elimina
+                    los pedidos que ya no necesites.
+                </p>
+            </div>
+
+            <section class="container account-summary">
+                <div class="account-summary-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <span>Pedidos pendientes</span>
+                        <strong id="pendingOrdersCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="account-summary-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <div>
+                        <span>Pedidos listos</span>
+                        <strong id="readyOrdersCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="account-summary-card">
+                    <i class="fa-solid fa-receipt"></i>
+                    <div>
+                        <span>Total pedidos</span>
+                        <strong id="totalOrdersCount">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container account-orders">
+                <div class="account-orders-title">
+                    <h2>Historial de órdenes</h2>
+                    <button class="clear-orders-button" type="button">
+                        Vaciar historial
+                    </button>
+                </div>
+
+                <div id="ordersContainer" class="orders-container"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="../logic/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ordersContainer = document.getElementById('ordersContainer');
+            const pendingOrdersCount = document.getElementById('pendingOrdersCount');
+            const readyOrdersCount = document.getElementById('readyOrdersCount');
+            const totalOrdersCount = document.getElementById('totalOrdersCount');
+            const clearOrdersButton = document.querySelector('.clear-orders-button');
+
+            const getOrders = () => {
+                return JSON.parse(localStorage.getItem('baristasOrders')) || [];
+            };
+
+            const saveOrders = orders => {
+                localStorage.setItem('baristasOrders', JSON.stringify(orders));
+            };
+
+            const renderOrders = () => {
+                const orders = getOrders();
+
+                const pendingOrders = orders.filter(order => order.status === 'Pendiente');
+                const readyOrders = orders.filter(order => order.status === 'Listo');
+
+                pendingOrdersCount.textContent = pendingOrders.length;
+                readyOrdersCount.textContent = readyOrders.length;
+                totalOrdersCount.textContent = orders.length;
+
+                if (orders.length === 0) {
+                    ordersContainer.innerHTML = `
+							<div class="empty-orders">
+								<i class="fa-solid fa-mug-hot"></i>
+								<h3>No tienes pedidos registrados</h3>
+								<p>Agrega productos al carrito y finaliza una compra para ver tus pedidos aquí.</p>
+								<a href="index.html#productos">Ver productos</a>
+							</div>
+						`;
+                    return;
+                }
+
+                ordersContainer.innerHTML = orders
+                    .map(order => {
+                        const itemsHtml = order.items
+                            .map(item => {
+                                return `
+										<div class="order-product">
+											<img src="${item.img.startsWith('img/') ? `../${item.img}` : item.img}" alt="${item.name}">
+											<div>
+												<h4>${item.name}</h4>
+												<p>${item.quantity} x $${item.price.toFixed(2)}</p>
+											</div>
+										</div>
+									`;
+                            })
+                            .join('');
+
+                        return `
+								<article class="order-card">
+									<div class="order-card-header">
+										<div>
+											<span class="order-id">${order.id}</span>
+											<h3>Pedido ${order.status}</h3>
+											<p>${order.date}</p>
+										</div>
+
+										<span class="order-status ${order.status === 'Listo' ? 'ready' : 'pending'}">
+											${order.status}
+										</span>
+									</div>
+
+									<div class="order-products">
+										${itemsHtml}
+									</div>
+
+									<div class="order-card-footer">
+										<strong>Total: $${order.total.toFixed(2)}</strong>
+
+										<div class="order-actions">
+											<button class="mark-ready-button" data-id="${order.id}" type="button">
+												Marcar listo
+											</button>
+
+											<button class="edit-order-button" data-id="${order.id}" type="button">
+												Editar
+											</button>
+
+											<button class="delete-order-button" data-id="${order.id}" type="button">
+												Eliminar
+											</button>
+										</div>
+									</div>
+								</article>
+							`;
+                    })
+                    .join('');
+
+                document.querySelectorAll('.mark-ready-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const orderId = button.dataset.id;
+                        const updatedOrders = getOrders().map(order => {
+                            if (order.id === orderId) {
+                                return {
+                                    ...order,
+                                    status: 'Listo',
+                                };
+                            }
+
+                            return order;
+                        });
+
+                        saveOrders(updatedOrders);
+                        renderOrders();
+                    });
+                });
+
+                document.querySelectorAll('.delete-order-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const orderId = button.dataset.id;
+                        const updatedOrders = getOrders().filter(order => order.id !== orderId);
+
+                        saveOrders(updatedOrders);
+                        renderOrders();
+                    });
+                });
+
+                document.querySelectorAll('.edit-order-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const orderId = button.dataset.id;
+                        openEditOrderModal(orderId);
+                    });
+                });
+            };
+
+            clearOrdersButton.addEventListener('click', () => {
+                localStorage.removeItem('baristasOrders');
+                renderOrders();
+            });
+
+            createEditOrderModal();
+            renderOrders();
+        });
+    </script>
+</body>
+
+</html>

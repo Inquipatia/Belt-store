@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Mi cuenta | Baristas</title>
+
+		<link rel="stylesheet" href="../css/styles.css" />
+
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+			integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+	</head>
+
+	<body data-page="customer">
+		<header>
+			<div class="container-hero">
+				<div class="container hero">
+					<div class="customer-support">
+						<i class="fa-solid fa-headset"></i>
+
+						<div class="content-customer-support">
+							<span class="text">Mi cuenta</span>
+							<span class="number">Historial de compras</span>
+						</div>
+					</div>
+
+					<div class="container-logo">
+						<i class="fa-solid fa-mug-hot"></i>
+						<h1 class="logo">
+							<a href="index.html">Baristas</a>
+						</h1>
+					</div>
+
+					<div class="container-user">
+						<a href="mi-cuenta.html" class="user-link" title="Mi cuenta">
+							<i class="fa-solid fa-user"></i>
+						</a>
+
+						<i class="fa-solid fa-basket-shopping" title="Carrito"></i>
+
+						<div class="content-shopping-cart">
+							<span class="text">Carrito</span>
+							<span class="number">(0)</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="container-navbar">
+				<nav class="navbar container">
+					<i class="fa-solid fa-bars"></i>
+
+					<ul class="menu">
+						<li><a href="index.html">Inicio</a></li>
+						<li><a href="moca.html">Moca Helado</a></li>
+						<li><a href="expreso.html">Expreso</a></li>
+						<li><a href="capuchino.html">Capuchino</a></li>
+						<li><a href="nosotros.html">Más</a></li>
+						<li><a href="blog.html">Blog</a></li>
+					</ul>
+
+					<button class="logout-button" type="button">Cerrar sesión</button>
+				</nav>
+			</div>
+		</header>
+
+		<main class="main-content">
+			<section class="account-page">
+				<div class="container account-header">
+					<span class="account-label">Panel cliente</span>
+					<h1>Mi cuenta</h1>
+					<p>
+						Revisa tus pedidos, consulta tu historial de compras, agrega pedidos a
+						favoritos y revisa tu comprobante.
+					</p>
+				</div>
+
+				<section class="container account-summary">
+					<div class="account-summary-card">
+						<i class="fa-solid fa-clock"></i>
+						<div>
+							<span>Pedidos pendientes</span>
+							<strong id="pendingOrdersCount">0</strong>
+						</div>
+					</div>
+
+					<div class="account-summary-card">
+						<i class="fa-solid fa-circle-check"></i>
+						<div>
+							<span>Pedidos listos</span>
+							<strong id="readyOrdersCount">0</strong>
+						</div>
+					</div>
+
+					<div class="account-summary-card">
+						<i class="fa-solid fa-heart"></i>
+						<div>
+							<span>Favoritos</span>
+							<strong id="favoriteOrdersCount">0</strong>
+						</div>
+					</div>
+				</section>
+
+				<section class="container account-orders">
+					<div class="account-orders-title">
+						<h2>Mis compras</h2>
+						<a class="account-products-link" href="index.html#productos">Comprar otra vez</a>
+					</div>
+
+					<div id="ordersContainer" class="orders-container"></div>
+				</section>
+			</section>
+		</main>
+
+		<script src="../logic/script.js"></script>
+	</body>
+</html>

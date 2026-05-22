@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Blog | Baristas</title>
+
+		<link rel="stylesheet" href="../css/styles.css" />
+
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+			integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+	</head>
+
+	<body>
+		<header>
+			<div class="container-hero">
+				<div class="container hero">
+					<div class="customer-support">
+						<i class="fa-solid fa-headset"></i>
+
+						<div class="content-customer-support">
+							<span class="text">Soporte al cliente</span>
+							<span class="number">123-456-7890</span>
+						</div>
+					</div>
+
+					<div class="container-logo">
+						<i class="fa-solid fa-mug-hot"></i>
+						<h1 class="logo">
+							<a href="index.html">Baristas</a>
+						</h1>
+					</div>
+
+					<div class="container-user">
+						<a href="mi-cuenta.html" class="user-link" title="Mi cuenta">
+							<i class="fa-solid fa-user"></i>
+						</a>
+
+						<i class="fa-solid fa-basket-shopping" title="Carrito"></i>
+
+						<div class="content-shopping-cart">
+							<span class="text">Carrito</span>
+							<span class="number">(0)</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="container-navbar">
+				<nav class="navbar container">
+					<i class="fa-solid fa-bars"></i>
+
+					<ul class="menu">
+						<li><a href="index.html">Inicio</a></li>
+						<li><a href="moca.html">Moca Helado</a></li>
+						<li><a href="expreso.html">Expreso</a></li>
+						<li><a href="capuchino.html">Capuchino</a></li>
+						<li><a href="nosotros.html">Más</a></li>
+						<li><a href="blog.html">Blog</a></li>
+					</ul>
+
+					<form class="search-form">
+						<input type="search" placeholder="Buscar..." />
+						<button class="btn-search" type="submit">
+							<i class="fa-solid fa-magnifying-glass"></i>
+						</button>
+					</form>
+				</nav>
+			</div>
+		</header>
+
+		<main class="main-content">
+			<section class="blog-page-hero">
+				<div class="container blog-page-hero-content">
+					<span class="blog-page-label">Blog Baristas</span>
+					<h1>Historias, recetas y consejos para disfrutar mejor tu café</h1>
+					<p>
+						Explora ideas simples para elegir tu bebida favorita, preparar mejores
+						combinaciones y conocer más sobre la experiencia detrás de cada taza.
+					</p>
+				</div>
+			</section>
+
+			<section class="container blog-collage">
+				<div class="blog-collage-large">
+					<img src="../img/blog-2.jpg" alt="Interior de cafetería" />
+				</div>
+
+				<div class="blog-collage-small">
+					<img src="../img/blog-1.jpg" alt="Amigos tomando café" />
+					<img src="../img/blog-3.jpg" alt="Café sobre mesa" />
+				</div>
+
+				<div class="blog-collage-large">
+					<img src="../img/gallery3.jpg" alt="Máquina preparando café" />
+				</div>
+			</section>
+
+			<section class="container blog-page-posts">
+				<h2 class="heading-1">Últimos artículos</h2>
+
+				<div class="blog-posts-grid">
+					<article class="blog-post-card">
+						<img src="../img/blog-1.jpg" alt="Personas disfrutando café" />
+
+						<div class="blog-post-content">
+							<span>Guía de sabor</span>
+							<h3>Cómo elegir el café perfecto para cada momento</h3>
+							<p>
+								No todos los cafés funcionan igual para cada ocasión. Un café frío
+								puede ser ideal para una tarde calurosa, mientras que un espresso
+								americano funciona mejor cuando buscas intensidad y energía.
+							</p>
+
+							<button
+								class="blog-read-more"
+								type="button"
+								data-title="Cómo elegir el café perfecto para cada momento"
+								data-img="../img/blog-1.jpg"
+								data-content="Para elegir bien tu café, primero piensa en el momento del día. Si buscas energía, un espresso o americano puede ser la mejor opción. Si prefieres algo más suave y dulce, un moca helado o un capuchino cremoso entregan una experiencia más amable. La clave está en equilibrar intensidad, temperatura y textura según tu gusto."
+							>
+								Leer más
+							</button>
+						</div>
+					</article>
+
+					<article class="blog-post-card">
+						<img src="../img/blog-2.jpg" alt="Cafetería acogedora" />
+
+						<div class="blog-post-content">
+							<span>Experiencia</span>
+							<h3>El ambiente ideal para disfrutar un buen espresso</h3>
+							<p>
+								El café no es solo una bebida: también es pausa, conversación y
+								ambiente. La luz, el aroma y el espacio influyen directamente en cómo
+								disfrutamos cada taza.
+							</p>
+
+							<button
+								class="blog-read-more"
+								type="button"
+								data-title="El ambiente ideal para disfrutar un buen espresso"
+								data-img="../img/blog-2.jpg"
+								data-content="Un buen espresso se disfruta mejor en un ambiente cómodo, con aromas cálidos y una preparación cuidada. La experiencia completa depende de detalles pequeños: una taza adecuada, una temperatura correcta, una presentación limpia y un espacio que invite a detenerse unos minutos."
+							>
+								Leer más
+							</button>
+						</div>
+					</article>
+
+					<article class="blog-post-card">
+						<img src="../img/blog-3.jpg" alt="Café con preparación dulce" />
+
+						<div class="blog-post-content">
+							<span>Recetas</span>
+							<h3>Recetas dulces para acompañar tu café favorito</h3>
+							<p>
+								Los cafés cremosos y fríos combinan muy bien con preparaciones
+								dulces. La idea es acompañar sin tapar el sabor principal de la bebida.
+							</p>
+
+							<button
+								class="blog-read-more"
+								type="button"
+								data-title="Recetas dulces para acompañar tu café favorito"
+								data-img="../img/blog-3.jpg"
+								data-content="Para acompañar cafés suaves, puedes elegir galletas de vainilla, brownies pequeños o masas dulces ligeras. Para cafés más intensos, funcionan mejor preparaciones con chocolate amargo o frutos secos. La combinación ideal debe complementar el café, no competir con él."
+							>
+								Leer más
+							</button>
+						</div>
+					</article>
+				</div>
+			</section>
+		</main>
+
+		<script src="../logic/script.js"></script>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', () => {
+				const buttons = document.querySelectorAll('.blog-read-more');
+
+				const modal = document.createElement('div');
+				modal.className = 'blog-detail-modal';
+
+				modal.innerHTML = `
+					<div class="blog-detail-overlay"></div>
+
+					<article class="blog-detail-card">
+						<button class="blog-detail-close" type="button">
+							<i class="fa-solid fa-xmark"></i>
+						</button>
+
+						<img class="blog-detail-img" src="" alt="">
+
+						<div class="blog-detail-content">
+							<span>Artículo Baristas</span>
+							<h2></h2>
+							<p></p>
+						</div>
+					</article>
+				`;
+
+				document.body.appendChild(modal);
+
+				const closeModal = () => {
+					modal.classList.remove('active');
+					document.body.classList.remove('blog-modal-open');
+				};
+
+				modal.querySelector('.blog-detail-overlay').addEventListener('click', closeModal);
+				modal.querySelector('.blog-detail-close').addEventListener('click', closeModal);
+
+				buttons.forEach(button => {
+					button.addEventListener('click', () => {
+						const title = button.dataset.title;
+						const img = button.dataset.img;
+						const content = button.dataset.content;
+
+						modal.querySelector('.blog-detail-img').src = img;
+						modal.querySelector('.blog-detail-img').alt = title;
+						modal.querySelector('.blog-detail-content h2').textContent = title;
+						modal.querySelector('.blog-detail-content p').textContent = content;
+
+						modal.classList.add('active');
+						document.body.classList.add('blog-modal-open');
+					});
+				});
+			});
+		</script>
+	</body>
+</html>
