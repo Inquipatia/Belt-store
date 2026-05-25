@@ -10,6 +10,123 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	let cart = JSON.parse(localStorage.getItem('baristasCart')) || [];
 
+	/* ********************************** */
+	/*          LOGIN / USERS LOGIC       */
+	/* ********************************** */
+
+	const demoUsers = [
+		{
+			name: 'Cliente Baristas',
+			email: 'cliente@baristas.cl',
+			password: '1234',
+			role: 'cliente',
+		},
+		{
+			name: 'Vendedor Baristas',
+			email: 'vendedor@baristas.cl',
+			password: '1234',
+			role: 'vendedor',
+		},
+	];
+
+	const getCurrentUser = () => {
+		return JSON.parse(localStorage.getItem('baristasCurrentUser')) || null;
+	};
+
+	const saveCurrentUser = user => {
+		localStorage.setItem('baristasCurrentUser', JSON.stringify(user));
+	};
+
+	const logoutUser = () => {
+		localStorage.removeItem('baristasCurrentUser');
+		window.location.href = 'login.html';
+	};
+
+	const isCustomerPage = () => {
+		return document.body.dataset.page === 'customer';
+	};
+
+	const isSellerPage = () => {
+		return document.body.dataset.page === 'seller';
+	};
+
+	const protectPage = () => {
+		const currentUser = getCurrentUser();
+
+		if (isCustomerPage() && (!currentUser || currentUser.role !== 'cliente')) {
+			window.location.href = 'login.html';
+			return false;
+		}
+
+		if (isSellerPage() && (!currentUser || currentUser.role !== 'vendedor')) {
+			window.location.href = 'login.html';
+			return false;
+		}
+
+		return true;
+	};
+
+	const initLoginPage = () => {
+		const loginForm = document.getElementById('loginForm');
+		if (!loginForm) return;
+
+		const loginEmail = document.getElementById('loginEmail');
+		const loginPassword = document.getElementById('loginPassword');
+		const loginError = document.getElementById('loginError');
+
+		loginForm.addEventListener('submit', event => {
+			event.preventDefault();
+
+			const email = loginEmail.value.trim().toLowerCase();
+			const password = loginPassword.value.trim();
+
+			const user = demoUsers.find(
+				item => item.email === email && item.password === password
+			);
+
+			if (!user) {
+				loginError.textContent = 'Correo o contraseña incorrectos.';
+				return;
+			}
+
+			const userSession = {
+				name: user.name,
+				email: user.email,
+				role: user.role,
+			};
+
+			saveCurrentUser(userSession);
+
+			if (user.role === 'vendedor') {
+				window.location.href = 'vendedor.html';
+				return;
+			}
+
+			window.location.href = 'mi-cuenta.html';
+		});
+	};
+
+	const updateHeaderByRole = () => {
+		const currentUser = getCurrentUser();
+		const cartButton = document.querySelector('.container-user .fa-basket-shopping');
+		const cartText = document.querySelector('.content-shopping-cart');
+		const userLink = document.querySelector('.user-link');
+
+		if (isSellerPage() || currentUser?.role === 'vendedor') {
+			if (cartButton) cartButton.style.display = 'none';
+			if (cartText) cartText.style.display = 'none';
+
+			if (userLink) {
+				userLink.href = 'vendedor.html';
+				userLink.title = 'Panel vendedor';
+			}
+		}
+	};
+
+	/* ********************************** */
+	/*             HELPERS                */
+	/* ********************************** */
+
 	const normalizeText = text => {
 		return text
 			.toLowerCase()
@@ -52,6 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		};
 	};
 
+	/* ********************************** */
+	/*             CART LOGIC             */
+	/* ********************************** */
+
 	const saveCart = () => {
 		localStorage.setItem('baristasCart', JSON.stringify(cart));
 	};
@@ -91,6 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	const addToCart = product => {
+		const currentUser = getCurrentUser();
+
+		if (isSellerPage() || currentUser?.role === 'vendedor') {
+			showToast('El vendedor no puede agregar productos al carrito');
+			return;
+		}
+
 		const existingProduct = cart.find(item => item.id === product.id);
 
 		if (existingProduct) {
@@ -164,12 +292,27 @@ document.addEventListener('DOMContentLoaded', () => {
 			return;
 		}
 
+		const currentUser = getCurrentUser();
+
+		if (!currentUser || currentUser.role !== 'cliente') {
+			showToast('Debes iniciar sesión como cliente para comprar');
+
+			setTimeout(() => {
+				window.location.href = 'login.html';
+			}, 900);
+
+			return;
+		}
+
 		const orders = getOrders();
 
 		const newOrder = {
 			id: `ORD-${Date.now()}`,
 			date: new Date().toLocaleString('es-CL'),
 			status: 'Pendiente',
+			customerName: currentUser.name,
+			customerEmail: currentUser.email,
+			favorite: false,
 			items: cart.map(item => ({
 				id: item.id,
 				name: item.name,
@@ -201,6 +344,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	/* ********************************** */
 
 	const createCartModal = () => {
+		if (isSellerPage()) return;
+
+		const currentUser = getCurrentUser();
+
+		if (currentUser?.role === 'vendedor') return;
+
 		const existingModal = document.querySelector('.cart-modal');
 		if (existingModal) return;
 
@@ -242,6 +391,15 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	const openCartModal = () => {
+		if (isSellerPage()) return;
+
+		const currentUser = getCurrentUser();
+
+		if (currentUser?.role === 'vendedor') {
+			showToast('El vendedor no puede realizar compras desde esta vista');
+			return;
+		}
+
 		const modal = document.querySelector('.cart-modal');
 		if (!modal) return;
 
@@ -259,6 +417,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	const renderCartModal = () => {
+		if (isSellerPage()) return;
+
+		const currentUser = getCurrentUser();
+
+		if (currentUser?.role === 'vendedor') return;
+
 		const cartItemsContainer = document.querySelector('.cart-items');
 		const cartTotalPrice = document.querySelector('.cart-total-price');
 
@@ -532,16 +696,27 @@ document.addEventListener('DOMContentLoaded', () => {
 		const pendingOrdersCount = document.getElementById('pendingOrdersCount');
 		const readyOrdersCount = document.getElementById('readyOrdersCount');
 		const totalOrdersCount = document.getElementById('totalOrdersCount');
+		const favoriteOrdersCount = document.getElementById('favoriteOrdersCount');
 
 		if (!ordersContainer) return;
 
-		const orders = getOrders();
+		const currentUser = getCurrentUser();
+		const allOrders = getOrders();
+
+		let orders = allOrders;
+
+		if (isCustomerPage()) {
+			orders = allOrders.filter(order => order.customerEmail === currentUser.email);
+		}
+
 		const pendingOrders = orders.filter(order => order.status === 'Pendiente');
 		const readyOrders = orders.filter(order => order.status === 'Listo');
+		const favoriteOrders = orders.filter(order => order.favorite);
 
 		if (pendingOrdersCount) pendingOrdersCount.textContent = pendingOrders.length;
 		if (readyOrdersCount) readyOrdersCount.textContent = readyOrders.length;
 		if (totalOrdersCount) totalOrdersCount.textContent = orders.length;
+		if (favoriteOrdersCount) favoriteOrdersCount.textContent = favoriteOrders.length;
 
 		if (orders.length === 0) {
 			ordersContainer.innerHTML = `
@@ -578,6 +753,8 @@ document.addEventListener('DOMContentLoaded', () => {
 								<span class="order-id">${order.id}</span>
 								<h3>Pedido ${order.status}</h3>
 								<p>${order.date}</p>
+								<p><strong>Cliente:</strong> ${order.customerName || 'Cliente no registrado'}</p>
+								<p><strong>Correo:</strong> ${order.customerEmail || 'Sin correo'}</p>
 							</div>
 
 							<span class="order-status ${order.status === 'Listo' ? 'ready' : 'pending'}">
@@ -593,17 +770,31 @@ document.addEventListener('DOMContentLoaded', () => {
 							<strong>Total: $${order.total.toFixed(2)}</strong>
 
 							<div class="order-actions">
-								<button class="mark-ready-button" data-id="${order.id}" type="button">
-									Marcar listo
-								</button>
+								${
+									isSellerPage()
+										? `
+											<button class="mark-ready-button" data-id="${order.id}" type="button">
+												Marcar listo
+											</button>
 
-								<button class="edit-order-button" data-id="${order.id}" type="button">
-									Editar
-								</button>
+											<button class="edit-order-button" data-id="${order.id}" type="button">
+												Editar
+											</button>
 
-								<button class="delete-order-button" data-id="${order.id}" type="button">
-									Eliminar
-								</button>
+											<button class="delete-order-button" data-id="${order.id}" type="button">
+												Eliminar
+											</button>
+										`
+										: `
+											<button class="favorite-order-button" data-id="${order.id}" type="button">
+												${order.favorite ? 'Quitar favorito' : 'Agregar favorito'}
+											</button>
+
+											<button class="receipt-order-button" data-id="${order.id}" type="button">
+												Ver comprobante
+											</button>
+										`
+								}
 							</div>
 						</div>
 					</article>
@@ -628,6 +819,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 				saveOrders(updatedOrders);
 				renderOrders();
+				showToast('Pedido marcado como listo');
 			});
 		});
 
@@ -638,12 +830,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
 				saveOrders(updatedOrders);
 				renderOrders();
+				showToast('Pedido eliminado');
 			});
 		});
 
 		document.querySelectorAll('.edit-order-button').forEach(button => {
 			button.addEventListener('click', () => {
 				openEditOrderModal(button.dataset.id);
+			});
+		});
+
+		document.querySelectorAll('.favorite-order-button').forEach(button => {
+			button.addEventListener('click', () => {
+				const orderId = button.dataset.id;
+
+				const updatedOrders = getOrders().map(order => {
+					if (order.id === orderId) {
+						return {
+							...order,
+							favorite: !order.favorite,
+						};
+					}
+
+					return order;
+				});
+
+				saveOrders(updatedOrders);
+				renderOrders();
+				showToast('Favoritos actualizados');
+			});
+		});
+
+		document.querySelectorAll('.receipt-order-button').forEach(button => {
+			button.addEventListener('click', () => {
+				const orderId = button.dataset.id;
+				const order = getOrders().find(order => order.id === orderId);
+
+				if (!order) return;
+
+				const productsText = order.items
+					.map(
+						item =>
+							`${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)}`
+					)
+					.join('\n');
+
+				alert(
+					`Comprobante Baristas\n\n` +
+						`Pedido: ${order.id}\n` +
+						`Cliente: ${order.customerName}\n` +
+						`Correo: ${order.customerEmail}\n` +
+						`Fecha: ${order.date}\n` +
+						`Estado: ${order.status}\n\n` +
+						`Productos:\n${productsText}\n\n` +
+						`Total: $${order.total.toFixed(2)}`
+				);
 			});
 		});
 	};
@@ -1039,7 +1280,20 @@ document.addEventListener('DOMContentLoaded', () => {
 	/*             INIT                   */
 	/* ********************************** */
 
-	createCartModal();
+	initLoginPage();
+
+	if (!protectPage()) return;
+
+	document.querySelectorAll('.logout-button').forEach(button => {
+		button.addEventListener('click', logoutUser);
+	});
+
+	updateHeaderByRole();
+
+	if (!isSellerPage() && getCurrentUser()?.role !== 'vendedor') {
+		createCartModal();
+	}
+
 	createProductDetailModal();
 	createFooterInfoModal();
 
@@ -1048,5 +1302,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	initAccountPage();
 
 	updateCartCounter();
-	renderCartModal();
+
+	if (!isSellerPage() && getCurrentUser()?.role !== 'vendedor') {
+		renderCartModal();
+	}
 });
